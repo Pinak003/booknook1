@@ -1,0 +1,164 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Your Cart - BookNook</title>
+  <link rel="stylesheet" href="{% static 'css/addtocart.css' %}">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+  <header class="header">
+        <div class="mainheader">
+            <div class="logo">BookNook</div>
+            <div id="cat">
+                 <select name="categoire" id="categoire">
+                <option value="#">categories</option>
+                <option value="Literary Fictio">Literary Fiction</option>
+                <option value="Historical Fiction">Historical Fiction</option>
+                <option value="Science Fiction">Science Fiction</option>
+                <option value="Fantasy">Fantasy</option>
+                <option value="Mystery & Thriller">Mystery & Thriller</option>
+                <option value="Romance">Romance</option>
+                <option value="Horror">Horror</option>
+                <option value="Adventure">Adventure</option>
+                <option value="Contemporary">Contemporary</option>
+                <option value="Biography & Memoir">Biography & Memoir</option>
+                <option value="Self-Help">Self-Help</option>
+                <option value="Business & Finance">Business & Finance</option>
+                <option value="History">History</option>
+                <option value="Psychology">Psychology</option>
+                <option value="Health & Wellness">Health & Wellness</option>
+                <option value="Politics & Society">Politics & Society</option>
+                <option value="Religion & Spirituality">Religion & Spirituality</option>
+                <option value="Science & Technology">Science & Technology</option>
+                <option value="True Crime">True Crime</option>
+                <option value="Children’s Books (Ages 0–8)">Children’s Books (Ages 0–8)</option>
+                <option value="Middle Grade (Ages 9–12)">Middle Grade (Ages 9–12)</option>
+                <option value="Young Adult (Ages 13–18)">Young Adult (Ages 13–18)</option>
+                <option value="Textbooks">Textbooks</option>
+                <option value="Reference">Reference</option>
+                <option value="Language Learning">Language Learning</option>
+                <option value="Test Prep (SAT, IELTS, etc.)">Test Prep (SAT, IELTS, etc.)</option>
+                <option value="Poetry">Poetry</option>
+                <option value="Graphic Novels & Comics">Graphic Novels & Comics</option>
+                <option value="Cookbooks & Food">Cookbooks & Food</option>
+                <option value="Travel">Travel</option>
+                <option value="Art & Photography">Art & Photography</option>
+                <option value="Crafts & Hobbies">Crafts & Hobbies</option>
+                <option value="Sports & Outdoors">Sports & Outdoors</option>
+                <option value="Parenting & Family">Parenting & Family</option>
+                <option value="LGBTQ+ Literature">LGBTQ+ Literature</option>
+                <option value="eBooks">eBooks</option>
+                <option value="Audiobooks">Audiobooks</option>
+                <option value="Print (Paperback / Hardcover)">Print (Paperback / Hardcover)</option>
+                <option value="New Releases">New Releases</option>
+                <option value="Best Sellers">Best Sellers</option>
+                <option value="Award Winners">Award Winners</option>
+                <option value="Editor’s Picks">Editor’s Picks</option>
+                <option value="Classic Literature">Classic Literature</option>
+            </select>
+            </div>
+            <div class="search">
+                <input type="search-text" placeholder=" search here...">
+                <a id="search-icon" href="#" id="hover"><i class="fas fa-search"></i></a>
+            </div>
+            <div class="side">
+                <div class="signin"><a href="booknook_login.html" id="hover">sign in</a></div>
+                <select name="select-country" id="country">
+                    <option value="select">country</option>
+                    <option value="india">india</option>
+                    <option value="australia">australia</option>
+                    <option value="england">england</option>
+                    <option value="canada">canada</option>
+                </select>
+                <div class="addtocart"><a href="addtocart.html" id="hover"><i class="fa-solid fa-cart-shopping"></i></a></div>
+                <div id="profile"><a href="profile.html"><i class="fa-solid fa-user"></i></a></div>
+               
+            </div>
+        </div>
+    </header>
+
+  <div class="cart-container">
+    <h2>Your Shopping Cart</h2>
+
+    <a onclick="window.location.href='single_product.html'">
+      <div class="cart-item">
+      <img src="https://tse1.mm.bing.net/th/id/OIP.jeVfx14-a23XhQnKRmmwpAHaGe?pid=Api&P=0&h=180" alt="Book Cover">
+      <div class="item-details">
+        <h3>The Power of Reading</h3>
+        <p>Author: John Reader</p>
+        <p>Price: $49</p>
+        </a>
+        <div class="quantity">
+          <label for="qty1">Qty:</label>
+          <input type="number" id="qty1" min="1" value="1">
+        </div>
+        <button class="remove-btn">Remove</button>
+      </div>
+    </div>
+    
+
+    <a onclick="window.location.href='single_product.html'">
+      <div class="cart-item">
+      <img src="https://tse1.mm.bing.net/th/id/OIP.jeVfx14-a23XhQnKRmmwpAHaGe?pid=Api&P=0&h=180" alt="Book Cover">
+      <div class="item-details">
+        <h3>Stories Untold</h3>
+        <p>Author: Jane Writer</p>
+        <p>Price: $29</p>
+        </a>
+        <div class="quantity">
+          <label for="qty2">Qty:</label>
+          <input type="number" id="qty2" min="1" value="2">
+        </div>
+        <button class="remove-btn">Remove</button>
+      </div>
+     </div>
+    
+
+    <div class="cart-summary">
+      <h3>Total: $78</h3>
+      <button class="checkout-btn">Proceed to Checkout</button>
+    </div>
+  </div>
+  <footer class="footer">
+    <div class="footer-container">
+        <a onclick="window.location.href='about.html'"><div class="footer-column">
+        <h4>About BookNook</h4>
+        <pre>Your go-to destination for 
+books of all genres.Discover,
+shop, and grow with us.</pre>
+        </div></a>
+        <div class="footer-column">
+        <h4>Quick Links</h4>
+        <ul>
+            <li><a href="booknook_landing.html">Home</a></li>
+            <li><a href="#cat">Categories</a></li>
+            <li><a href="#card">New Arrivals</a></li>
+            <li><a href="#">Featured Books</a></li>
+        </ul>
+        </div>
+        <div class="footer-column">
+        <h4>Follow Us</h4>
+        <div class="social-icons">
+            <a href="#"><img src="icons/facebook.svg" alt="Facebook" /></a>
+            <a href="#"><img src="icons/twitter.svg" alt="Twitter" /></a>
+            <a href="#"><img src="icons/instagram.svg" alt="Instagram" /></a>
+            <a href="#"><img src="icons/youtube.svg" alt="YouTube" /></a>
+        </div>
+        </div>
+        <div class="footer-column">
+        <h4>Contact</h4>
+        <p>Email: support@booknook.com</p>
+        <p>Phone: +91 123 456 7890</p>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2025 BookNook. All rights reserved.</p>
+    </div>
+    </footer>
+
+
+</body>
+</html>

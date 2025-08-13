@@ -1,0 +1,111 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Registration Page</title>
+  <link rel="stylesheet" href="{% static 'css/booknook_sign.css' %}">
+</head>
+<body>
+  <div class="container">
+    <h2>Create Account</h2>
+    <form id="user" method="post">
+      {% csrf_token %}
+      <div class="form-group">
+        <label for="Name">Full Name</label>
+        <input type="text" id="Name" name="name" required />
+      </div>
+      <div class="form-group">
+        <label for="Email">Email Address</label>
+        <input type="email" id="Email" name="email" required />
+      </div>
+      <div class="form-group">
+        <label for="Number">Mobile No.</label>
+        <input type="tel" id="Number" name="mobile" pattern="[0-9]{10}" required />
+      </div>
+      <div class="form-group">
+        <label for="Password">Password</label>
+        <input type="password" id="Password" name="password" required />
+      </div>
+      <div class="form-group">
+        <label for="confirm">Confirm Password</label>
+        <input type="password" id="confirm" name="confirm" required />
+      </div>
+      <button type="submit" class="btn">Register</button>
+    </form>
+    <div class="login-link">
+      Already have an account? <a href="{% url 'booknook_login' %}">Login here</a>
+    </div>
+  </div>
+  <script>
+    document.getElementById("user").addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      const name = document.getElementById("Name").value.trim();
+      const email = document.getElementById("Email").value.trim();
+      const mobile = document.getElementById("Number").value.trim();
+      const password = document.getElementById("Password").value.trim();
+      const confirmPassword = document.getElementById("confirm").value.trim();
+
+      if (password !== confirmPassword) {
+        alert("Passwords do not match!");
+        return;
+      }
+
+      const csrfToken = document.querySelector('input[name="csrfmiddlewaretoken"]').value;
+
+      const payload = {
+        Name: name,
+        Email: email,
+        Mobile: mobile,
+        Password: password
+      };
+      console.log("Sending payload:", payload); // Debug: Log payload
+
+      fetch("{% url 'signup_user' %}", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "X-CSRFToken": csrfToken
+        },
+        body: JSON.stringify(payload)
+      })
+      .then(response => {
+        console.log("Response status:", response.status); // Debug: Log status
+        if (!response.ok) {
+          return response.json().then(data => {
+            throw new Error(JSON.stringify(data.error || `HTTP error! status: ${response.status}`));
+          });
+        }
+        return response.json();
+      })
+      .then(data => {
+        console.log("Response data:", data); // Debug: Log response
+        if (data.message) {
+          alert(data.message);
+          if (data.message === "Registration successful") {
+            window.location.href = "{% url 'booknook_login' %}";
+          }
+        } else {
+          alert("Error: " + (data.error || "Unknown error"));
+        }
+      })
+      .catch(error => {
+        console.error("Error:", error.message); // Debug: Log error
+        try {
+          const errorObj = JSON.parse(error.message);
+          if (typeof errorObj === 'object') {
+            const errorMessages = Object.values(errorObj).join(", ");
+            alert("Registration failed: " + errorMessages);
+          } else {
+            alert("Registration failed: " + error.message);
+          }
+        } catch (e) {
+          alert("Registration failed: " + error.message);
+        }
+      });
+    });
+  </script>
+</body>
+</html>

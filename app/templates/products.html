@@ -1,0 +1,192 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>BookNook</title>
+  <link rel="stylesheet" href="{% static 'css/products.css'%}">
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+    <header class="header">
+        <div class="mainheader">
+            <div class="logo">BookNook</div>
+            <div class="cat">
+                 <select name="categoire" id="categoire">
+                <option value="#">categories</option>
+                <option value="Literary Fictio">Literary Fiction</option>
+                <option value="Historical Fiction">Historical Fiction</option>
+                <option value="Science Fiction">Science Fiction</option>
+                <option value="Fantasy">Fantasy</option>
+                <option value="Mystery & Thriller">Mystery & Thriller</option>
+                <option value="Romance">Romance</option>
+                <option value="Horror">Horror</option>
+                <option value="Adventure">Adventure</option>
+                <option value="Contemporary">Contemporary</option>
+                <option value="Biography & Memoir">Biography & Memoir</option>
+                <option value="Self-Help">Self-Help</option>
+                <option value="Business & Finance">Business & Finance</option>
+                <option value="History">History</option>
+                <option value="Psychology">Psychology</option>
+                <option value="Health & Wellness">Health & Wellness</option>
+                <option value="Politics & Society">Politics & Society</option>
+                <option value="Religion & Spirituality">Religion & Spirituality</option>
+                <option value="Science & Technology">Science & Technology</option>
+                <option value="True Crime">True Crime</option>
+                <option value="Children’s Books (Ages 0–8)">Children’s Books (Ages 0–8)</option>
+                <option value="Middle Grade (Ages 9–12)">Middle Grade (Ages 9–12)</option>
+                <option value="Young Adult (Ages 13–18)">Young Adult (Ages 13–18)</option>
+                <option value="Textbooks">Textbooks</option>
+                <option value="Reference">Reference</option>
+                <option value="Language Learning">Language Learning</option>
+                <option value="Test Prep (SAT, IELTS, etc.)">Test Prep (SAT, IELTS, etc.)</option>
+                <option value="Poetry">Poetry</option>
+                <option value="Graphic Novels & Comics">Graphic Novels & Comics</option>
+                <option value="Cookbooks & Food">Cookbooks & Food</option>
+                <option value="Travel">Travel</option>
+                <option value="Art & Photography">Art & Photography</option>
+                <option value="Crafts & Hobbies">Crafts & Hobbies</option>
+                <option value="Sports & Outdoors">Sports & Outdoors</option>
+                <option value="Parenting & Family">Parenting & Family</option>
+                <option value="LGBTQ+ Literature">LGBTQ+ Literature</option>
+                <option value="eBooks">eBooks</option>
+                <option value="Audiobooks">Audiobooks</option>
+                <option value="Print (Paperback / Hardcover)">Print (Paperback / Hardcover)</option>
+                <option value="New Releases">New Releases</option>
+                <option value="Best Sellers">Best Sellers</option>
+                <option value="Award Winners">Award Winners</option>
+                <option value="Editor’s Picks">Editor’s Picks</option>
+                <option value="Classic Literature">Classic Literature</option>
+            </select>
+            </div>
+            <div class="search">
+                <input type="search-text" placeholder=" search here...">
+                <a id="search-icon" href="#" id="hover"><i class="fas fa-search"></i></a>
+            </div>
+            <div class="side">
+                <div class="signin"><a href="booknook_login.html" id="hover">sign in</a></div>
+                <select name="select-country" id="country">
+                    <option value="select">country</option>
+                    <option value="india">india</option>
+                    <option value="australia">australia</option>
+                    <option value="england">england</option>
+                    <option value="canada">canada</option>
+                </select>
+                <div class="addtocart"><a href="addtocart.html" id="hover"><i class="fa-solid fa-cart-shopping"></i></a></div>
+                <div id="profile"><a href="profile.html"><i class="fa-solid fa-user"></i></a></div>
+               
+            </div>
+        </div>
+    </header>
+
+    <section class="product-section">
+        <h2>All Books</h2>
+        <div class="product-grid">
+        
+        <div class="product-card">
+            <a href="single_product.html"> 
+            <img src="https://images.unsplash.com/photo-1512820790803-83ca734da794" alt="Book" />
+            </a>
+            <h4 href="single_product.html">The Art of Learning</h4>
+            <p>by Josh Waitzkin</p>
+            <p class="price">$12.99</p>
+            <button><a href="addtocart.html">Add to Cart🛒</a></button>
+        </div>
+
+        <div class="product-card">
+            <a href="single_product.html"> 
+            <img src="https://images.unsplash.com/photo-1512820790803-83ca734da794" alt="Book" />
+            </a>
+            <h4>Deep Work</h4>
+            <p>by Cal Newport</p>
+            <p class="price">$14.49</p>
+            <button><a href="addtocart.html">Add to Cart🛒</a></button>
+        </div>
+
+        <div class="product-card">
+            <a href="single_product.html"> 
+            <img src="https://images.unsplash.com/photo-1512820790803-83ca734da794" alt="Book" />
+            </a>
+            <h4>Atomic Habits</h4>
+            <p>by James Clear</p>
+            <p class="price">$16.00</p>
+            <button><a href="addtocart.html">Add to Cart🛒</a></button>
+        </div>
+
+        </div>
+    </section>
+
+    <section class="product-section">
+        <h2>All Books</h2>
+        <div class="product-grid">
+        
+        <div class="product-card">
+            <a href="single_product.html"> 
+            <img src="https://images.unsplash.com/photo-1512820790803-83ca734da794" alt="Book" />
+            </a>
+            <h4>The Art of Learning</h4>
+            <p>by Josh Waitzkin</p>
+            <p class="price">$12.99</p>
+            <button><a href="addtocart.html">Add to Cart🛒</a></button>
+        </div>
+
+        <div class="product-card">
+            <a href="single_product.html"> 
+            <img src="https://images.unsplash.com/photo-1512820790803-83ca734da794" alt="Book" />
+            </a>
+            <h4>Deep Work</h4>
+            <p>by Cal Newport</p>
+            <p class="price">$14.49</p>
+            <button><a href="addtocart.html">Add to Cart🛒</a></button>
+        </div>
+
+        <div class="product-card">
+            <a href="single_product.html"> 
+            <img src="https://images.unsplash.com/photo-1512820790803-83ca734da794" alt="Book" />
+            </a>
+            <h4>Atomic Habits</h4>
+            <p>by James Clear</p>
+            <p class="price">$16.00</p>
+            <button><a href="addtocart.html">Add to Cart🛒</a></button>
+        </div>
+        </div>
+    </section>
+      <footer class="footer">
+      <div class="footer-container">
+        <div class="footer-column">
+        <h4>About BookNook</h4>
+        <p>Your go-to destination for books of all genres. Discover, shop, and grow with us.</p>
+        </div>
+        <div class="footer-column">
+        <h4>Quick Links</h4>
+        <ul>
+            <li><a href="booknook_landing.html">Home</a></li>
+            <li><a onclick="window.location.href = 'booknook_landing.html#card'">Categories</a></li>
+            <li><a onclick="window.location.href='booknook_landing.html#card'">New Arrivals</a></li>
+            <li><a href="#">Featured Books</a></li>
+        </ul>
+        </div>
+        <div class="footer-column">
+        <h4>Follow Us</h4>
+        <div class="social-icons">
+            <a href="#"><img src="icons/facebook.svg" alt="Facebook" /></a>
+            <a href="#"><img src="icons/twitter.svg" alt="Twitter" /></a>
+            <a href="#"><img src="icons/instagram.svg" alt="Instagram" /></a>
+            <a href="#"><img src="icons/youtube.svg" alt="YouTube" /></a>
+        </div>
+        </div>
+        <div class="footer-column">
+        <h4>Contact</h4>
+        <p>Email: support@booknook.com</p>
+        <p>Phone: +91 123 456 7890</p>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2025 BookNook. All rights reserved.</p>
+    </div>
+    </footer>
+
+  <script src="{% static 'js/products.js' %}"></script>
+</body>
+</html>

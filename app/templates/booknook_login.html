@@ -1,0 +1,59 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Login - BookNook</title>
+  <link rel="stylesheet" href="{% static 'css/booknook_login.css' %}">
+</head>
+<body>
+  <div class="login-container">
+    <form id="login-form" class="login-box">
+      <h2>Login</h2>
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email" placeholder="you@example.com" required>
+      <label for="password">Password</label>
+      <input type="password" id="password" name="password" placeholder="Enter your password" required>
+      <button type="submit">Sign In</button>
+      <p class="extra">Don't have an account? <a href="{% url 'booknook_sign' %}">Sign Up</a></p>
+    </form>
+  </div>
+  <script>
+    document.getElementById("login-form").addEventListener("submit", function(event) {
+      event.preventDefault();
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value.trim();
+      fetch("{% url 'login_user' %}", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          Email: email,
+          Password: password
+        })
+      })
+      .then(response => {
+        if (!response.ok) {
+          throw new Error(`HTTP error! status: ${response.status}`);
+        }
+        return response.json();
+      })
+      .then(data => {
+        if (data.message) {
+          if (data.message === "Login successful") {
+            window.location.href = "{% url 'landing' %}"; // Redirect to products page
+          }
+        } else {
+          alert("Error: " + (data.error.email || data.error.password || data.error));
+        }
+      })
+      .catch(error => {
+        console.error("Error:", error);
+        alert("An error occurred during login.");
+      });
+    });
+  </script>
+</body>
+</html>

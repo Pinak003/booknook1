@@ -1,0 +1,127 @@
+  {%load static%}
+  <!DOCTYPE html>
+  <html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>BookNook | Book Details</title>
+    <link rel="stylesheet" href="{% static 'css/single_product.css' %}">
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  </head>
+  <body>
+      <header class="header">
+          <div class="mainheader">
+              <div class="logo">BookNook</div>
+                  <div id="cat">
+                      <form method="get" action="{% url 'landing' %}">
+                          <select name="category" id="categoire" onchange="this.form.submit()">
+                              <option value="#">Categories</option>
+                              {% for category in categories %}
+                                  <option value="{{ category.name }}" {% if category.name == request.GET.category %}selected{% endif %}>{{ category.name }}</option>
+                              {% endfor %}
+                          </select>
+                      </form>
+                  </div>
+              <div class="search">
+                  <input type="search-text" id="search-input" placeholder="Search here..." oninput="searchBooks()">
+                  <a id="search-icon" href="#" onclick="searchBooks()">
+                      <i class="fas fa-search"></i>
+                  </a>
+              </div>
+              <div class="side">
+                  <div class="signin">
+                      <a href="{% url 'booknook_login' %}"><p id="hover">Sign In</p></a>
+                  </div>
+                  <select name="select-country" id="country">
+                      <option value="select">Country</option>
+                      <option value="india">India</option>
+                      <option value="australia">Australia</option>
+                      <option value="england">England</option>
+                      <option value="canada">Canada</option>
+                  </select>
+                  <div class="addtocart">
+                      <a href="{% url 'addtocart' %}">
+                          <i class="fa-solid fa-cart-shopping"></i>
+                          <span id="cart-count">0</span>
+                      </a>
+                  </div>
+                  <div id="profile">
+                      <a href="{% url 'profile' %}"><i class="fa-solid fa-user"></i></a>
+                  </div>
+              </div>
+          </div>
+      </header>
+
+    <main class="product-container">
+    <div class="product-image">
+        <img src="{{ product.image.url }}" alt="{{ product.title }}">
+    </div>
+    <div class="product-details">
+        <h2>{{ product.title }}</h2>
+        <p class="author">by {{ product.author }}</p>
+        <p class="price">${{ product.price }}</p>
+        <p class="description">{{ product.description }}</p>
+
+        <div class="actions">
+            <label for="qty">Qty:</label>
+            <input type="number" id="qty" min="1" value="1">
+            <button class="add-cart">
+                <a href="{% url 'addtocart' %}?book_id={{ product.id }}">Add to Cart 🛒</a>
+            </button>
+            <button class="wishlist">♡ Wishlist</button>
+        </div>
+    </div>
+</main>
+
+<section class="related-section">
+    <h3>Related Books</h3>
+    <div class="related-grid">
+        {% for related in related_books %}
+        <a href="{% url 'single_product' related.id %}">
+            <div class="related-book"> 
+                <img src="{{ product.url }}" alt="{{ product.title }}">
+            </div>
+        </a>
+        {% empty %}
+        <p>No related books available.</p>
+        {% endfor %}
+    </div>
+</section>
+
+<footer class="footer">
+    <div class="footer-container">
+        <div class="footer-column">
+            <h4>About BookNook</h4>
+            <p>Your go-to destination for books of all genres. Discover, shop, and grow with us.</p>
+        </div>
+        <div class="footer-column">
+            <h4>Quick Links</h4>
+            <ul>
+                <li><a href="{% url 'landing' %}">Home</a></li>
+                <li><a href="#">Categories</a></li>
+                <li><a href="#">New Arrivals</a></li>
+                <li><a href="#">Featured Books</a></li>
+            </ul>
+        </div>
+        <div class="footer-column">
+            <h4>Follow Us</h4>
+            <div class="social-icons">
+                <a href="#"><img src="{% static 'icons/facebook.svg' %}" alt="Facebook" /></a>
+                <a href="#"><img src="{% static 'icons/twitter.svg' %}" alt="Twitter" /></a>
+                <a href="#"><img src="{% static 'icons/instagram.svg' %}" alt="Instagram" /></a>
+                <a href="#"><img src="{% static 'icons/youtube.svg' %}" alt="YouTube" /></a>
+            </div>
+        </div>
+        <div class="footer-column">
+            <h4>Contact</h4>
+            <p>Email: support@booknook.com</p>
+            <p>Phone: +91 123 456 7890</p>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2025 BookNook. All rights reserved.</p>
+    </div>
+</footer>
+</body>
+</html>

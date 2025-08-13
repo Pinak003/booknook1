@@ -1,0 +1,104 @@
+{% load static %}
+
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>About Us - BookNook</title>
+  <link rel="stylesheet" href="{% static 'css/about.css' %}" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+  <header class="header">
+        <div class="mainheader">
+            <div class="logo">BookNook</div>
+            <div class="aboutuu"></div>
+            <div class="side">
+                <div class="signin"><a href="booknook_login.html" id="hover">sign in</a></div>
+                <div class="addtocart"><a href="addtocart.html" id="hover"><i class="fa-solid fa-cart-shopping"></i></a></div>
+                <div id="profile"><a href="profile.html"><i class="fa-solid fa-user"></i></a></div>
+               
+            </div>
+        </div>
+    </header>
+
+  <section class="hero">
+    <h1>About BookNook</h1>
+    <p>Your reading journey begins here.</p>
+  </section>
+
+  <section class="about-section">
+    <div class="text">
+      <h2>Who We Are</h2>
+      <p>BookNook is your go-to online book destination — created by and for book lovers. We believe in delivering stories that educate, entertain, and inspire readers of all ages.</p>
+      <p>Whether you're looking for trending titles or academic resources, we strive to make reading accessible and enjoyable for all.</p>
+    </div>
+    <div class="image">
+      <img src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f" alt="Bookshelf">
+    </div>
+  </section>
+
+  <section class="mission">
+    <h2>Our Mission</h2>
+    <p>We exist to fuel curiosity and passion for knowledge through books. By offering a wide range of titles at unbeatable prices, we help people connect with ideas and stories that shape their lives.</p>
+  </section>
+
+  <section class="stats">
+    <div class="stat-box">
+      <h3>10K+</h3>
+      <p>Books Available</p>
+    </div>
+    <div class="stat-box">
+      <h3>5K+</h3>
+      <p>Happy Readers</p>
+    </div>
+    <div class="stat-box">
+      <h3>100+</h3>
+      <p>Genres & Categories</p>
+    </div>
+  </section>
+
+  <section class="cta">
+    <h2>Start Your Book Journey Today</h2>
+    <p>Join thousands of readers already discovering their next favorite book at BookNook.</p>
+    <button onclick="window.location.href='products.html'">Browse Now</button>
+  </section>
+  <footer class="footer">
+    <div class="footer-container">
+        <div class="footer-column">
+        <h4>About BookNook</h4>
+        <p>Your go-to destination for books of all genres. Discover, shop, and grow with us.</p>
+        </div>
+        <div class="footer-column">
+        <h4>Quick Links</h4>
+        <ul>
+            <li><a href="booknook_landing.html">Home</a></li>
+            <li><a href="#cat">Categories</a></li>
+            <li><a href="#card">New Arrivals</a></li>
+            <li><a href="#">Featured Books</a></li>
+        </ul>
+        </div>
+        <div class="footer-column">
+        <h4>Follow Us</h4>
+        <div class="cen">
+          <div class="social-icons">
+            <a href="#"><img src="icons/facebook.svg" alt="Facebook" /></a>
+            <a href="#"><img src="icons/twitter.svg" alt="Twitter" /></a>
+            <a href="#"><img src="icons/instagram.svg" alt="Instagram" /></a>
+            <a href="#"><img src="icons/youtube.svg" alt="YouTube" /></a>
+         </div>
+        </div>
+        </div>
+        <div class="footer-column">
+        <h4>Contact</h4>
+        <p>Email: support@booknook.com</p>
+        <p>Phone: +91 123 456 7890</p>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2025 BookNook. All rights reserved.</p>
+    </div>
+    </footer>
+
+</body>
+</html>
